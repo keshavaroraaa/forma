@@ -1,0 +1,198 @@
+.account {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+}
+.account > div {
+  background: radial-gradient(ellipse, #232b36, #090a0c);
+  color: white;
+  padding: 5vw;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.account .brand {
+  position: absolute;
+  top: 36px;
+  left: 5vw;
+}
+.account form,
+.profile form {
+  width: min(380px, 86vw);
+  margin: auto;
+}
+.account form > * + *,
+.profile form > * + * {
+  margin-top: 24px;
+}
+.account h1,
+.workspace h1 {
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+  font-weight: 520;
+}
+.account form p:last-child {
+  text-align: center;
+  font-size: 14px;
+}
+.account form a {
+  text-decoration: underline;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  min-height: 100svh;
+}
+.workspace aside {
+  padding: 28px 22px;
+  background: #f6f7f9;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+  font-size: 14px;
+}
+.workspace .brand {
+  padding-left: 10px;
+}
+.workspace .brand img {
+  filter: brightness(0.58);
+}
+.workspace nav a,
+.workspace aside button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 9px;
+  color: #4a505e;
+  white-space: nowrap;
+}
+.workspace nav a:hover,
+.workspace nav .active,
+.workspace aside button:hover {
+  background: #e4ebf6;
+  color: #192337;
+}
+.workspace aside button {
+  margin-top: auto;
+}
+.workspace section {
+  padding: 8vh 6vw;
+  min-width: 0;
+}
+.search {
+  margin: 40px 0 24px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+}
+.search input {
+  border: none;
+  width: 100%;
+  padding-left: 0;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 14vh 0;
+  text-align: center;
+}
+.empty p,
+.profile p {
+  color: var(--muted);
+}
+.workspace h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.profile h2 {
+  margin-top: 40px;
+}
+.profile form {
+  margin: 48px 0;
+}
+.profile form h1 {
+  font-size: 24px;
+}
+.entry,
+.entry a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.entry {
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.entry a {
+  margin-right: auto;
+  font-size: 16px;
+  color: #202530;
+  flex: 1;
+}
+.entry strong {
+  font-weight: 520;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.entry svg {
+  flex-shrink: 0;
+}
+.entry button {
+  padding: 6px;
+}
+.entry:hover {
+  background: #f7f9fc;
+}
+@media (max-width: 800px) {
+  .account,
+  .workspace {
+    display: block;
+  }
+  .account > div {
+    height: 100px;
+    display: block;
+  }
+  .account .brand {
+    top: 26px;
+  }
+  .still {
+    display: none;
+  }
+  .account form {
+    margin: 10vh auto;
+  }
+  .workspace aside {
+    padding: 14px;
+    gap: 12px;
+  }
+  .workspace aside button {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+  }
+  .workspace nav {
+    display: flex;
+    overflow: auto;
+  }
+  .workspace section {
+    padding: 40px 5vw;
+  }
+  .entry {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .entry time {
+    order: 5;
+    width: 100%;
+    padding-left: 34px;
+  }
+}

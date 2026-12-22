@@ -1,0 +1,10 @@
+.env*
+**/.env*
+*.zip
+*.log
+design.md
+dist/
+node_modules/
+screenshots/
+tests/
+*.md

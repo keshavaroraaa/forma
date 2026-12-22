@@ -1,0 +1,135 @@
+@import "tailwindcss";
+:root {
+  font-family: "Inter Variable", Arial, sans-serif;
+  color: #191b20;
+  --blue: #a6ceff;
+  --line: #e4e6ea;
+  --muted: #606673;
+}
+body {
+  margin: 0;
+}
+button,
+a,
+select {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #508eff;
+  outline-offset: 3px;
+}
+.row,
+.brand,
+.pill,
+button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  font-weight: 580;
+  letter-spacing: -0.06em;
+  font-size: 29px;
+  gap: 9px;
+}
+.brand img {
+  width: 34px;
+}
+.pill {
+  border-radius: 100px;
+  padding: 13px 23px;
+  background: #181a1f;
+  color: white;
+  font-weight: 550;
+  font-size: 14px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  background: #343945;
+}
+.center {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 24px;
+}
+.center h1,
+dialog h2 {
+  font-size: 26px;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+dialog {
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  width: min(470px, 94vw);
+  padding: 26px;
+  box-shadow: 0 20px 80px #0002;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #10151e66;
+  backdrop-filter: blur(4px);
+}
+dialog > * + *,
+form > * + * {
+  margin-top: 18px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+input,
+textarea,
+select {
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #d9dde3;
+  font: inherit;
+  background: white;
+  color: #171a21;
+}
+label input,
+textarea {
+  margin-top: 7px;
+  width: 100%;
+}
+[role="alert"] {
+  color: #ae263b;
+  font-size: 14px;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 16px;
+  z-index: 99;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
