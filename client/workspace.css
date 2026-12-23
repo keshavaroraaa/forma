@@ -382,15 +382,30 @@ dialog input {
     top: 14px;
   }
   .workspace nav {
-    display: flex;
-    overflow: auto;
-    scrollbar-width: thin;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .workspace nav a {
+    padding: 12px 8px;
+    gap: 8px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .workspace nav svg {
+    flex-shrink: 0;
   }
   .workspace section {
     padding: 28px 0;
   }
 }
 @media (max-width: 760px) {
+  .workspace nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workspace nav a {
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
   .account {
     display: block;
   }
