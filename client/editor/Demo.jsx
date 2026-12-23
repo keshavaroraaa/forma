@@ -25,7 +25,7 @@ export default function Demo() {
           <Plus size={16} />
           {fresh ? "Reset" : "New"}
         </button>
-        <span className="avatar">M</span>
+        <span className="avatar">K</span>
         <button className="pill" onClick={() => open("Share")}>
           Share
         </button>
@@ -36,7 +36,7 @@ export default function Demo() {
         {!fresh && (
           <div className="cursor">
             <MousePointer2 size={20} fill="currentColor" />
-            Mira
+            Keshav
           </div>
         )}
       </div>
@@ -46,7 +46,7 @@ export default function Demo() {
             <>
               <p>Sample collaborator · Changes stay in this demo.</p>
               <label>
-                Mira{" "}
+                Keshav{" "}
                 <select value={role} onChange={(e) => change(e.target.value)}>
                   <option>Editor</option>
                   <option>Viewer</option>
