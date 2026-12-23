@@ -25,6 +25,9 @@ import {
   PenLine,
   Trash2,
   Search,
+  ArrowRight,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { api } from "./api";
 import { Brand, Dialog, notify } from "./shared";
@@ -75,7 +78,8 @@ function Page() {
     <main className="workspace">
       <aside>
         <Brand />
-        <nav>
+        <nav aria-label="Workspace">
+          <small className="caption">Workspace</small>
           {[
             ["workspace", Clock3, "Recently edited"],
             ["mine", Files, "My documents"],
@@ -88,6 +92,13 @@ function Page() {
             </NavLink>
           ))}
         </nav>
+        <Link className="identity row" to="/profile">
+          <span>{session.data.name[0]}</span>
+          <div>
+            <strong>{session.data.name}</strong>
+            <small>{session.data.email}</small>
+          </div>
+        </Link>
         <button onClick={() => logout.mutate()}>
           <LogOut size={17} />
           Sign out
@@ -101,6 +112,40 @@ function Page() {
         )}
       </section>
     </main>
+  );
+}
+function Password({ current = false, newAccount = false, changing = false }) {
+  const [visible, show] = useState(false);
+  const id = current ? "current" : "password";
+  const title = current
+    ? "Current password"
+    : changing
+      ? "New password"
+      : "Password";
+  return (
+    <div className="password">
+      <label htmlFor={id}>{title}</label>
+      <input
+        id={id}
+        name={id}
+        type={visible ? "text" : "password"}
+        autoComplete={
+          current || !newAccount ? "current-password" : "new-password"
+        }
+        placeholder={
+          newAccount ? "At least 8 characters" : "Enter your password"
+        }
+        minLength={8}
+        required
+      />
+      <button
+        type="button"
+        aria-label={(visible ? "Hide " : "Show ") + title.toLowerCase()}
+        onClick={() => show(!visible)}
+      >
+        {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+      </button>
+    </div>
   );
 }
 function Account({ route, user }) {
@@ -130,40 +175,43 @@ function Account({ route, user }) {
         });
       }}
     >
-      <h1>{title}</h1>
+      <div>
+        {user ? <h2>{title}</h2> : <h1>{title}</h1>}
+        <p className="intro">
+          {user
+            ? "Changing your password signs you out on other devices."
+            : register
+              ? "Start a draft and invite someone to write with you."
+              : "Sign in to pick up where you left off."}
+        </p>
+      </div>
       {register && (
         <label>
           Full name
-          <input autoComplete="name" name="name" maxLength={70} required />
+          <input
+            autoComplete="name"
+            name="name"
+            placeholder="Your name"
+            maxLength={70}
+            required
+          />
         </label>
       )}
       {user ? (
-        <label>
-          Current password
-          <input
-            autoComplete="current-password"
-            type="password"
-            required
-            name="current"
-          />
-        </label>
+        <Password current />
       ) : (
         <label>
           Email address
-          <input type="email" autoComplete="email" name="email" required />
+          <input
+            type="email"
+            autoComplete="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
         </label>
       )}
-      <label>
-        {user ? "New password" : "Password"}
-        <input
-          autoComplete={user || register ? "new-password" : "current-password"}
-          type="password"
-          name="password"
-          placeholder="At least 8 characters"
-          minLength={8}
-          required
-        />
-      </label>
+      <Password changing={!!user} newAccount={!!user || register} />
       {mutation.error && <p role="alert">{mutation.error.message}</p>}
       <button disabled={mutation.isPending} className="pill w-full">
         {mutation.isPending
@@ -172,7 +220,8 @@ function Account({ route, user }) {
             ? title
             : register
               ? "Create account"
-              : "Sign in"}
+              : "Sign in"}{" "}
+        <ArrowRight size={17} />
       </button>
       {!user && (
         <p>
@@ -187,8 +236,13 @@ function Account({ route, user }) {
   return user ? (
     <div className="profile">
       <h1>Profile & settings</h1>
-      <h2>{user.name}</h2>
-      <p>{user.email}</p>
+      <div className="profileCard row">
+        <span>{user.name[0]}</span>
+        <div>
+          <h2>{user.name}</h2>
+          <p>{user.email}</p>
+        </div>
+      </div>
       {form}
     </div>
   ) : (
@@ -196,6 +250,9 @@ function Account({ route, user }) {
       <div>
         <Brand />
         <img className="still" alt="" src="/fold.png" />
+        <div className="motto">
+          Ideas take <em>Forma.</em>
+        </div>
       </div>
       {form}
     </main>
@@ -233,7 +290,7 @@ function Library({ path }) {
   );
   return (
     <>
-      <div className="row justify-between flex-wrap">
+      <div className="row justify-between flex-wrap libraryHead">
         <h1>
           {
             {
@@ -256,6 +313,11 @@ function Library({ path }) {
           value={search}
           onChange={(e) => set(e.target.value)}
         />
+        {filtered && (
+          <small>
+            {filtered.length} {filtered.length === 1 ? "document" : "documents"}
+          </small>
+        )}
       </div>
       {docs.isPending ? (
         "Loading documents…"
@@ -263,7 +325,9 @@ function Library({ path }) {
         <p role="alert">{docs.error.message}</p>
       ) : !filtered.length ? (
         <div className="empty">
-          <Files size={36} />
+          <div className="sheets">
+            <FileText size={38} strokeWidth={1.3} />
+          </div>
           <h2>
             {search
               ? "No matches"
@@ -276,8 +340,19 @@ function Library({ path }) {
               ? "Try a different title."
               : path === "/shared"
                 ? "Documents shared with your email will appear here."
-                : "Choose New document to begin writing."}
+                : "Write on your own or bring a collaborator in."}
           </p>
+          {search ? (
+            <button className="pill" onClick={() => set("")}>
+              Clear search
+            </button>
+          ) : (
+            path !== "/shared" && (
+              <button className="pill" onClick={() => dialog("POST")}>
+                Start writing <ArrowRight size={16} />
+              </button>
+            )
+          )}
         </div>
       ) : (
         filtered.map((doc) => (
@@ -287,7 +362,15 @@ function Library({ path }) {
               <strong>{doc.title}</strong>
             </Link>
             <span>{doc.role}</span>
-            <time>{new Date(doc.updatedAt).toLocaleString()}</time>
+            <time dateTime={doc.updatedAt}>
+              {new Date(doc.updatedAt).toLocaleString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+              })}
+            </time>
             {doc.role === "owner" && (
               <>
                 <button

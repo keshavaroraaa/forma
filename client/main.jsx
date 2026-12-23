@@ -9,10 +9,11 @@ const Landing = lazy(() => import("./Landing"));
 const Workspace = lazy(() => import("./Workspace"));
 function Missing() {
   return (
-    <main className="center">
+    <main className="center missing">
       <Brand />
-      <h1>404 · Page not found</h1>
-      <Link to="/">Back home</Link>
+      <em>404</em>
+      <h1>Page not found</h1>
+      <Link className="pill" to="/">Back home</Link>
     </main>
   );
 }

@@ -179,7 +179,7 @@ export default function Landing() {
         <a href="#product">Product</a>
         <a href="#features">Features</a>
         <Link to="/login">Sign in</Link>
-        <small>© Forma 2026</small>
+        <small>© Forma 2027</small>
       </footer>
     </main>
   );

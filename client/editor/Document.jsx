@@ -142,7 +142,7 @@ function Editor({ doc, path, user }) {
   });
   const close = () => open("");
   return (
-    <main>
+    <main className="studio">
       <div className="bar">
         <Link
           className="row"
@@ -157,10 +157,11 @@ function Editor({ doc, path, user }) {
               e.preventDefault();
           }}
         >
-          <ArrowLeft size={18} />
+          <img alt="" width="25" src="/mark.svg" />
+          <ArrowLeft size={16} />
           Workspace
         </Link>
-        <small role="status">
+        <small role="status" data-connected={status === "connected" && ready}>
           {status} ·{" "}
           {status === "connected" && ready
             ? sync === "synchronized"
