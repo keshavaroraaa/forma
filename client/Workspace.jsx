@@ -79,12 +79,11 @@ function Page() {
       <aside>
         <Brand />
         <nav aria-label="Workspace">
-          <small className="caption">Workspace</small>
           {[
-            ["workspace", Clock3, "Recently edited"],
-            ["mine", Files, "My documents"],
-            ["shared", Users, "Shared with me"],
-            ["profile", UserRound, "Profile & settings"],
+            ["workspace", Clock3, "Recent"],
+            ["mine", Files, "My docs"],
+            ["shared", Users, "Shared"],
+            ["profile", UserRound, "Settings"],
           ].map(([url, Icon, name]) => (
             <NavLink key={url} to={"/" + url}>
               <Icon size={17} />
@@ -92,16 +91,23 @@ function Page() {
             </NavLink>
           ))}
         </nav>
-        <Link className="identity row" to="/profile">
+        <Link
+          className="identity row"
+          to="/profile"
+          aria-label={session.data.name + " profile"}
+        >
           <span>{session.data.name[0]}</span>
           <div>
             <strong>{session.data.name}</strong>
             <small>{session.data.email}</small>
           </div>
         </Link>
-        <button onClick={() => logout.mutate()}>
+        <button
+          aria-label="Sign out"
+          title="Sign out"
+          onClick={() => logout.mutate()}
+        >
           <LogOut size={17} />
-          Sign out
         </button>
       </aside>
       <section>
@@ -235,7 +241,9 @@ function Account({ route, user }) {
   );
   return user ? (
     <div className="profile">
-      <h1>Profile & settings</h1>
+      <h1>
+        Profile <em>& settings</em>
+      </h1>
       <div className="profileCard row">
         <span>{user.name[0]}</span>
         <div>
@@ -294,9 +302,21 @@ function Library({ path }) {
         <h1>
           {
             {
-              "/workspace": "Recently edited",
-              "/mine": "My documents",
-              "/shared": "Shared with me",
+              "/workspace": (
+                <>
+                  Recently <em>edited</em>
+                </>
+              ),
+              "/mine": (
+                <>
+                  My <em>documents</em>
+                </>
+              ),
+              "/shared": (
+                <>
+                  Shared <em>with me</em>
+                </>
+              ),
             }[path]
           }
         </h1>
@@ -325,22 +345,43 @@ function Library({ path }) {
         <p role="alert">{docs.error.message}</p>
       ) : !filtered.length ? (
         <div className="empty">
-          <div className="sheets">
-            <FileText size={38} strokeWidth={1.3} />
-          </div>
+          <svg
+            className="sheets"
+            aria-hidden="true"
+            viewBox="0 0 220 140"
+            fill="none"
+          >
+            {Array.from({ length: 13 }, (_, i) => (
+              <rect
+                key={i}
+                x="79"
+                y="16"
+                width="74"
+                height="102"
+                rx="5"
+                stroke={i === 12 ? "#ffb48e" : "#b95631"}
+                fill={i === 12 ? "#ff884f" : "#26160f"}
+                transform={`rotate(${i * 4 - 34} 110 114)`}
+              />
+            ))}
+            <g transform="rotate(14 110 114)" stroke="#401d0c" strokeWidth="2">
+              <path d="M92 34h21m-21 9h48m-48 7h48m-48 7h33" />
+              <path d="M92 91h18m-9-9v18" />
+            </g>
+          </svg>
           <h2>
             {search
               ? "No matches"
               : path === "/shared"
                 ? "Nothing shared yet"
-                : "Start with a blank page"}
+                : "Your first document"}
           </h2>
           <p>
             {search
               ? "Try a different title."
               : path === "/shared"
                 ? "Documents shared with your email will appear here."
-                : "Write on your own or bring a collaborator in."}
+                : "Create a document to start writing or invite someone to edit."}
           </p>
           {search ? (
             <button className="pill" onClick={() => set("")}>
